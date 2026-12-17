@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Profit &amp; Loss{% endblock %}{% block body %}
+<div class="toolbar"><h2>Profit &amp; Loss</h2><form class="row inline noprint" style="margin:0"><div><label>From</label><input type="date" name="start" value="{{ start }}"></div><div><label>To</label><input type="date" name="end" value="{{ end }}"></div><button>Run</button></form></div>
+<table><tr><th colspan="2">Income</th></tr>{% for r in inc %}<tr><td>{{ r.name }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr class="tot"><td>Total income</td><td class="n">{{ ti|money }}</td></tr>
+<tr><th colspan="2">Expenses</th></tr>{% for r in exp %}<tr><td>{{ r.name }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr class="tot"><td>Total expenses</td><td class="n">{{ te|money }}</td></tr>
+<tr class="tot"><td>Net profit</td><td class="n {{ 'neg' if net<0 }}">{{ net|money }}</td></tr></table>{% endblock %}

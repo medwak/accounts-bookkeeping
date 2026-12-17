@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Trial balance{% endblock %}{% block body %}
+<div class="toolbar"><h2>Trial balance</h2><form class="row inline noprint" style="margin:0"><div><label>As of</label><input type="date" name="end" value="{{ end }}"></div><button>Run</button></form></div>
+<table><tr><th>Code</th><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr>
+{% for r in rows %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td class="n">{{ r.tb_debit|money if r.tb_debit }}</td><td class="n">{{ r.tb_credit|money if r.tb_credit }}</td></tr>{% endfor %}
+<tr class="tot"><td colspan="2">Total</td><td class="n">{{ td|money }}</td><td class="n">{{ tc|money }}</td></tr></table>
+<p class="{{ 'mut' if td==tc else 'neg' }}">{{ '✓ Books are in balance' if td==tc else '✗ Out of balance' }}</p>{% endblock %}

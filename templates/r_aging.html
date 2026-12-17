@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Aging{% endblock %}{% block body %}
+<h2>{{ 'Receivables' if kind=='invoice' else 'Payables' }} aging <span class="mut">(days past due)</span></h2>
+<table><tr><th>{{ 'Customer' if kind=='invoice' else 'Vendor' }}</th>{% for b in buckets %}<th class="n">{{ b }}</th>{% endfor %}<th class="n">Total</th></tr>
+{% for name,vals,tot in rows %}<tr><td>{{ name }}</td>{% for v in vals %}<td class="n">{{ v|money if v }}</td>{% endfor %}<td class="n">{{ tot|money }}</td></tr>
+{% else %}<tr><td colspan="7" class="mut">Nothing outstanding.</td></tr>{% endfor %}
+<tr class="tot"><td>Total</td>{% for v in totals %}<td class="n">{{ v|money }}</td>{% endfor %}<td class="n">{{ grand|money }}</td></tr></table>{% endblock %}

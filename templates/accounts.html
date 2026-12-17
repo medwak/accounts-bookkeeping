@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Chart of accounts{% endblock %}{% block body %}
+<h2>Chart of accounts</h2>
+<div class="card"><form method="post" action="{{ url_for('account_new') }}" class="row inline">
+<div><label>Code</label><input name="code" required style="width:90px"></div><div><label>Name</label><input name="name" required style="width:240px"></div>
+<div><label>Type</label><select name="type">{% for t in ['asset','liability','equity','income','expense'] %}<option>{{ t }}</option>{% endfor %}</select></div>
+<div><label><input type="checkbox" name="is_bank" style="width:auto"> Cash/bank account</label></div><button>Add account</button></form></div>
+<table><tr><th>Code</th><th>Name</th><th>Type</th><th class="n">Balance ({{ CURRENCY }})</th></tr>
+{% for r in rows %}<tr><td>{{ r.code }}</td><td><a href="{{ url_for('account_ledger', aid=r.id) }}">{{ r.name }}</a></td><td>{{ r.type }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}</table>
+{% endblock %}

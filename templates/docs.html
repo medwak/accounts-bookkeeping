@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{ section|title }}{% endblock %}{% block body %}
+<div class="toolbar"><h2>{{ section|title }}</h2><a class="btn" href="{{ url_for('doc_new', section=section) }}">+ New {{ kind }}</a></div>
+<table><tr><th>No.</th><th>{{ 'Customer' if kind=='invoice' else 'Vendor' }}</th><th>Date</th><th>Due</th><th>Status</th><th class="n">Total</th><th class="n">Balance</th></tr>
+{% for d in rows %}{% set s = doc_state(d) %}<tr><td><a href="{{ url_for('doc_view', section=section, did=d.id) }}">{{ d.number }}</a></td><td>{{ d.cname }}</td><td>{{ d.date }}</td><td>{{ d.due_date }}</td>
+<td><span class="pill {{ s }}">{{ s }}</span></td><td class="n">{{ d.total|money }}</td><td class="n">{{ (0 if d.status=='void' else d.total-d.paid)|money }}</td></tr>
+{% else %}<tr><td colspan="7" class="mut">Nothing yet.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Manual journal entry{% endblock %}{% block body %}
+<h2>Manual journal entry</h2><p class="mut">Use for opening balances, owner contributions, depreciation, corrections. Debits must equal credits.</p>
+<form method="post" class="card"><div class="row"><div><label>Date</label><input type="date" name="date" value="{{ today() }}"></div><div style="flex:3"><label>Memo</label><input name="memo" required></div></div>
+<table id="j"><tr><th>Account</th><th class="n" style="width:150px">Debit</th><th class="n" style="width:150px">Credit</th></tr></table>
+<p><button type="button" class="btn alt" onclick="addRow()">+ Line</button> <b id="chk" class="mut"></b></p><button>Post entry</button></form>
+<template id="tpl"><tr><td><select name="account_id"><option value="">—</option>{% for a in accts %}<option value="{{ a.id }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select></td>
+<td><input name="debit" oninput="chk()"></td><td><input name="credit" oninput="chk()"></td></tr></template>
+<script>function addRow(){j.appendChild(tpl.content.cloneNode(true));}
+function chk(){let d=0,c=0;document.querySelectorAll('[name=debit]').forEach(i=>d+=parseFloat(i.value.replace(/,/g,''))||0);document.querySelectorAll('[name=credit]').forEach(i=>c+=parseFloat(i.value.replace(/,/g,''))||0);
+document.getElementById('chk').textContent=`Debits ${d.toFixed(2)} · Credits ${c.toFixed(2)} ${Math.abs(d-c)<0.005&&d>0?'✓ balanced':'✗ out of balance'}`;}
+addRow();addRow();addRow();chk();</script>{% endblock %}

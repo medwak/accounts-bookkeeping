@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}VAT{% endblock %}{% block body %}
+<div class="toolbar"><h2>VAT summary</h2><form class="row inline noprint" style="margin:0"><div><label>From</label><input type="date" name="start" value="{{ start }}"></div><div><label>To</label><input type="date" name="end" value="{{ end }}"></div><button>Run</button></form></div>
+<table><tr><td>Output VAT (charged on sales)</td><td class="n">{{ out|money }}</td></tr><tr><td>Input VAT (paid on purchases)</td><td class="n">{{ inp|money }}</td></tr>
+<tr class="tot"><td>{{ 'VAT payable to KRA' if out>=inp else 'VAT refundable / carry forward' }}</td><td class="n">{{ (out-inp)|abs|money }}</td></tr></table>
+<p class="mut">Informational summary from your ledger; verify against KRA iTax filing requirements.</p>{% endblock %}

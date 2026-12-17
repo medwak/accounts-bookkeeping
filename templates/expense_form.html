@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Record expense{% endblock %}{% block body %}
+<h2>Record expense</h2><form method="post" class="card"><div class="row">
+<div><label>Date</label><input type="date" name="date" value="{{ today() }}"></div>
+<div><label>Expense category</label><select name="expense_id">{% for a in expenses %}<option value="{{ a.id }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select></div>
+<div><label>Paid from</label><select name="bank_id">{% for a in banks %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></div>
+<div><label>Amount ({{ CURRENCY }})</label><input name="amount" required></div></div>
+<div class="row"><div><label>Description</label><input name="memo"></div>
+<div style="flex:0;white-space:nowrap"><label><input type="checkbox" name="vat" style="width:auto"> Amount includes 16% VAT (claim input VAT)</label></div></div>
+<button>Save expense</button></form>{% endblock %}

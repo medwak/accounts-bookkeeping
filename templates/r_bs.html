@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Balance sheet{% endblock %}{% block body %}
+<div class="toolbar"><h2>Balance sheet</h2><form class="row inline noprint" style="margin:0"><div><label>As of</label><input type="date" name="end" value="{{ end }}"></div><button>Run</button></form></div>
+<table><tr><th colspan="2">Assets</th></tr>{% for r in sect.asset %}<tr><td>{{ r.name }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr class="tot"><td>Total assets</td><td class="n">{{ ta|money }}</td></tr>
+<tr><th colspan="2">Liabilities</th></tr>{% for r in sect.liability %}<tr><td>{{ r.name }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr class="tot"><td>Total liabilities</td><td class="n">{{ tl|money }}</td></tr>
+<tr><th colspan="2">Equity</th></tr>{% for r in sect.equity %}<tr><td>{{ r.name }}</td><td class="n">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr><td>Net income to date</td><td class="n">{{ net|money }}</td></tr>
+<tr class="tot"><td>Total equity</td><td class="n">{{ te|money }}</td></tr>
+<tr class="tot"><td>Liabilities + equity</td><td class="n">{{ (tl+te)|money }}</td></tr></table>
+<p class="{{ 'mut' if ta==tl+te else 'neg' }}">{{ '✓ Assets = Liabilities + Equity' if ta==tl+te else '✗ Out of balance' }}</p>{% endblock %}

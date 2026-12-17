@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ kind|title }}s{% endblock %}{% block body %}
+<h2>{{ kind|title }}s</h2>
+<div class="card"><form method="post" action="{{ url_for('contact_new', kind=kind) }}"><div class="row">
+<div><label>Name *</label><input name="name" required></div><div><label>Email</label><input name="email" type="email"></div>
+<div><label>Phone</label><input name="phone"></div><div><label>KRA PIN</label><input name="pin"></div></div>
+<div class="row"><div><label>Address</label><input name="address"></div><div style="flex:0"><button>Add {{ kind }}</button></div></div></form></div>
+<table><tr><th>Name</th><th>Email</th><th>Phone</th><th>KRA PIN</th><th class="n">Outstanding</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.email or '' }}</td><td>{{ r.phone or '' }}</td><td>{{ r.pin or '' }}</td><td class="n">{{ r.owed|money }}</td></tr>
+{% else %}<tr><td colspan="5" class="mut">None yet — add one above.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}{% block body %}
+<h2>Reports</h2><div class="grid">
+<a class="card" href="{{ url_for('r_pl') }}"><b>Profit &amp; Loss</b><br><span class="mut">Income minus expenses for a period</span></a>
+<a class="card" href="{{ url_for('r_bs') }}"><b>Balance Sheet</b><br><span class="mut">Assets, liabilities, equity as of a date</span></a>
+<a class="card" href="{{ url_for('r_tb') }}"><b>Trial Balance</b><br><span class="mut">Proof that debits equal credits</span></a>
+<a class="card" href="{{ url_for('r_aging', kind='invoice') }}"><b>Receivables Aging</b><br><span class="mut">Who owes you, and how late</span></a>
+<a class="card" href="{{ url_for('r_aging', kind='bill') }}"><b>Payables Aging</b><br><span class="mut">What you owe, and how late</span></a>
+<a class="card" href="{{ url_for('r_vat') }}"><b>VAT Summary</b><br><span class="mut">Output VAT vs input VAT for a period</span></a></div>{% endblock %}

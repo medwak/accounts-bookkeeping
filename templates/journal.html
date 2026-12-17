@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Journal{% endblock %}{% block body %}
+<div class="toolbar"><h2>Journal entries</h2><a class="btn" href="{{ url_for('journal_new') }}">+ Manual entry</a></div>
+<table><tr><th>#</th><th>Date</th><th>Description</th><th>Source</th><th class="n">Amount</th></tr>
+{% for e in entries %}<tr><td><a href="{{ url_for('journal_view', eid=e.id) }}">{{ e.id }}</a></td><td>{{ e.date }}</td><td>{{ e.memo }}</td><td>{{ e.source or '' }}</td><td class="n">{{ e.amt|money }}</td></tr>
+{% else %}<tr><td colspan="5" class="mut">No entries yet.</td></tr>{% endfor %}</table>{% endblock %}

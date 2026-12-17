@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Books{% endblock %} · Books</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav class="side"><h1>Books<span>.</span></h1>
+<a href="{{ url_for('dashboard') }}">Dashboard</a>
+<small>Sales</small><a href="{{ url_for('doc_list', section='invoices') }}">Invoices</a><a href="{{ url_for('contacts', kind='customer') }}">Customers</a>
+<small>Expenses</small><a href="{{ url_for('doc_list', section='bills') }}">Bills</a><a href="{{ url_for('contacts', kind='vendor') }}">Vendors</a><a href="{{ url_for('expense_new') }}">Record expense</a>
+<small>Accounting</small><a href="{{ url_for('accounts_list') }}">Chart of accounts</a><a href="{{ url_for('journal') }}">Journal entries</a>
+<small>Insights</small><a href="{{ url_for('reports') }}">Reports</a></nav>
+<main>{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{ msg }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

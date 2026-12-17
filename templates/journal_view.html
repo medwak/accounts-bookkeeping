@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Entry {{ e.id }}{% endblock %}{% block body %}
+<h2>Journal entry #{{ e.id }}</h2><p>{{ e.date }} · {{ e.memo }} {% if e.ref %}· ref {{ e.ref }}{% endif %}</p>
+<table><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr>
+{% for l in lines %}<tr><td>{{ l.code }} {{ l.name }}</td><td class="n">{{ l.debit|money if l.debit }}</td><td class="n">{{ l.credit|money if l.credit }}</td></tr>{% endfor %}</table>
+{% endblock %}

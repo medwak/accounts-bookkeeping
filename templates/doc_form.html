@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}New {{ kind }}{% endblock %}{% block body %}
+<h2>New {{ kind }}</h2>
+<form method="post" class="card">
+<div class="row"><div><label>{{ 'Customer' if kind=='invoice' else 'Vendor' }} *</label>
+<select name="contact_id" required><option value="">— choose —</option>{% for c in contacts %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+{% if not contacts %}<small class="mut">Add one under {{ 'Customers' if kind=='invoice' else 'Vendors' }} first.</small>{% endif %}</div>
+<div><label>Number</label><input name="number" value="{{ number }}"></div>
+<div><label>Date</label><input type="date" name="date" value="{{ today() }}"></div>
+<div><label>Due date (default +30 days)</label><input type="date" name="due_date"></div></div>
+<table id="lines"><tr><th>Description</th><th style="width:90px">Qty</th><th style="width:140px">Unit price</th><th style="width:220px">Account</th><th style="width:120px" class="n">Amount</th></tr></table>
+<p><button type="button" class="btn alt" onclick="addRow()">+ Add line</button></p>
+<div class="row"><div style="flex:0;white-space:nowrap"><label><input type="checkbox" name="apply_vat" id="vat" checked style="width:auto" onchange="calc()"> Apply VAT %</label></div>
+<div style="flex:0"><input name="vat_rate" id="rate" value="{{ vat }}" style="width:80px" oninput="calc()"></div>
+<div class="n" style="text-align:right"><div class="mut">Subtotal <b id="sub">0.00</b> · VAT <b id="tax">0.00</b></div><div style="font-size:20px">Total {{ CURRENCY }} <b id="tot">0.00</b></div></div></div>
+<div class="row"><div><label>Notes</label><textarea name="notes" rows="2"></textarea></div></div>
+<button>Save {{ kind }}</button> <a class="btn alt" href="{{ url_for('doc_list', section=section) }}">Cancel</a></form>
+<template id="tpl"><tr><td><input name="description"></td><td><input name="qty" value="1" oninput="calc()"></td><td><input name="unit_price" value="0" oninput="calc()"></td>
+<td><select name="account_id">{% for a in accts %}<option value="{{ a.id }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select></td><td class="n amt">0.00</td></tr></template>
+<script>
+const fmt=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function addRow(){document.getElementById('lines').appendChild(document.getElementById('tpl').content.cloneNode(true));}
+function calc(){let s=0;document.querySelectorAll('#lines tr').forEach((r,i)=>{if(!i)return;const q=parseFloat(r.querySelector('[name=qty]').value)||0,p=parseFloat(r.querySelector('[name=unit_price]').value.replace(/,/g,''))||0;r.querySelector('.amt').textContent=fmt(q*p);s+=q*p;});
+const t=document.getElementById('vat').checked?s*(parseFloat(document.getElementById('rate').value)||0)/100:0;sub.textContent=fmt(s);tax.textContent=fmt(t);tot.textContent=fmt(s+t);}
+addRow();addRow();
+</script>{% endblock %}

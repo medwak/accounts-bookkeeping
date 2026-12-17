@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}{{ doc.number }}{% endblock %}{% block body %}
+{% set s = doc_state(doc) %}
+<div class="toolbar noprint"><a href="{{ url_for('doc_list', section=section) }}">← Back</a><div>
+<button class="btn alt" onclick="window.print()">Print / PDF</button>
+{% if doc.status!='void' and not doc.paid %}<form method="post" action="{{ url_for('doc_void', section=section, did=doc.id) }}" style="display:inline" onsubmit="return confirm('Void this document? A reversing entry will be posted.')"><button class="danger">Void</button></form>{% endif %}</div></div>
+<div class="card"><div class="toolbar"><div><h2 style="margin:0">{{ 'INVOICE' if doc.kind=='invoice' else 'BILL' }} {{ doc.number }}</h2><span class="pill {{ s }}">{{ s }}</span></div>
+<div style="text-align:right">Date: {{ doc.date }}<br>Due: {{ doc.due_date }}</div></div>
+<p><b>{{ doc.cname }}</b><br>{{ doc.address or '' }}{% if doc.pin %}<br>PIN: {{ doc.pin }}{% endif %}{% if doc.email %}<br>{{ doc.email }}{% endif %}</p>
+<table><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th>Account</th><th class="n">Amount</th></tr>
+{% for l in lines %}<tr><td>{{ l.description }}</td><td class="n">{{ l.qty }}</td><td class="n">{{ l.unit_price|money }}</td><td>{{ l.aname }}</td><td class="n">{{ l.amount|money }}</td></tr>{% endfor %}
+<tr><td colspan="4" class="n">Subtotal</td><td class="n">{{ doc.subtotal|money }}</td></tr>
+<tr><td colspan="4" class="n">VAT</td><td class="n">{{ doc.tax|money }}</td></tr>
+<tr class="tot"><td colspan="4" class="n">Total {{ CURRENCY }}</td><td class="n">{{ doc.total|money }}</td></tr>
+<tr><td colspan="4" class="n">Paid</td><td class="n">{{ doc.paid|money }}</td></tr>
+<tr class="tot"><td colspan="4" class="n">Balance due</td><td class="n">{{ (0 if doc.status=='void' else doc.total-doc.paid)|money }}</td></tr></table>
+{% if doc.notes %}<p class="mut">{{ doc.notes }}</p>{% endif %}</div>
+{% if pays %}<div class="card"><h3 style="margin-top:0">Payments</h3><table>{% for p in pays %}<tr><td>{{ p.date }}</td><td>{{ p.aname }}</td><td>{{ p.method or '' }}</td><td class="n">{{ p.amount|money }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if doc.status!='void' and doc.paid<doc.total %}<form method="post" action="{{ url_for('doc_pay', section=section, did=doc.id) }}" class="card noprint">
+<h3 style="margin-top:0">{{ 'Receive payment' if doc.kind=='invoice' else 'Pay bill' }}</h3><div class="row">
+<div><label>Date</label><input type="date" name="date" value="{{ today() }}"></div>
+<div><label>Amount</label><input name="amount" value="{{ '%.2f' % ((doc.total-doc.paid)/100) }}"></div>
+<div><label>{{ 'Deposit to' if doc.kind=='invoice' else 'Pay from' }}</label><select name="account_id">{% for b in banks %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select></div>
+<div><label>Method / ref</label><input name="method" placeholder="M-Pesa code, cheque no…"></div><div style="flex:0"><button>Record</button></div></div></form>{% endif %}
+{% endblock %}

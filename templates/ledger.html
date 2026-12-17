@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ a.name }}{% endblock %}{% block body %}
+<h2>{{ a.code }} · {{ a.name }} <span class="mut">({{ a.type }})</span></h2>
+<table><tr><th>Date</th><th>Description</th><th>Ref</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Balance</th></tr>
+{% for r,run in rows %}<tr><td>{{ r.date }}</td><td><a href="{{ url_for('journal_view', eid=r.eid) }}">{{ r.memo }}</a></td><td>{{ r.ref or '' }}</td>
+<td class="n">{{ r.debit|money if r.debit }}</td><td class="n">{{ r.credit|money if r.credit }}</td><td class="n">{{ run|money }}</td></tr>
+{% else %}<tr><td colspan="6" class="mut">No transactions.</td></tr>{% endfor %}
+<tr class="tot"><td colspan="5">Balance</td><td class="n">{{ balance|money }}</td></tr></table>
+{% endblock %}

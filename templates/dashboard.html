@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block body %}
+<div class="toolbar"><h2>Dashboard</h2><div><a class="btn" href="{{ url_for('doc_new', section='invoices') }}">+ Invoice</a>
+<a class="btn alt" href="{{ url_for('doc_new', section='bills') }}">+ Bill</a> <a class="btn alt" href="{{ url_for('expense_new') }}">+ Expense</a></div></div>
+<div class="grid">
+<div class="card kpi"><div class="l">Income (YTD)</div><div class="v">{{ income|money }}</div></div>
+<div class="card kpi"><div class="l">Expenses (YTD)</div><div class="v">{{ expense|money }}</div></div>
+<div class="card kpi"><div class="l">Net profit (YTD)</div><div class="v {{ 'neg' if net<0 }}">{{ net|money }}</div></div>
+<div class="card kpi"><div class="l">Owed to you</div><div class="v">{{ ar|money }}</div></div>
+<div class="card kpi"><div class="l">You owe</div><div class="v">{{ ap|money }}</div></div></div>
+<div class="grid" style="grid-template-columns:2fr 1fr">
+<div class="card"><h3 style="margin-top:0">Income vs expenses (6 months)</h3><div class="bars">
+{% for label,i,e in months %}<div class="m"><div class="pair"><i title="Income {{ i|money }}" style="height:{{ (i/peak*100)|round }}%"></i><i class="e" title="Expenses {{ e|money }}" style="height:{{ (e/peak*100)|round }}%"></i></div>{{ label }}</div>{% endfor %}</div>
+<p class="mut">Green = income, orange = expenses</p></div>
+<div class="card"><h3 style="margin-top:0">Cash &amp; bank</h3><table>{% for b in banks %}<tr><td><a href="{{ url_for('account_ledger', aid=b.id) }}">{{ b.name }}</a></td><td class="n">{{ b.balance|money }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h3 style="margin-top:0">Overdue invoices</h3>
+{% if overdue %}<table><tr><th>Invoice</th><th>Customer</th><th>Due</th><th class="n">Balance</th></tr>
+{% for d in overdue %}<tr><td><a href="{{ url_for('doc_view', section='invoices', did=d.id) }}">{{ d.number }}</a></td><td>{{ d.cname }}</td><td>{{ d.due_date }}</td><td class="n">{{ (d.total-d.paid)|money }}</td></tr>{% endfor %}</table>
+{% else %}<p class="mut">Nothing overdue.</p>{% endif %}</div>
+<div class="card"><h3 style="margin-top:0">Recent activity</h3><table>{% for e in recent %}<tr><td>{{ e.date }}</td><td><a href="{{ url_for('journal_view', eid=e.id) }}">{{ e.memo }}</a></td></tr>{% else %}<tr><td class="mut">No activity yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}
